@@ -501,6 +501,131 @@ input[type="range"]::-moz-range-thumb {
   .theme-toggle svg { width: 14px; height: 14px; }
 }
 
+/* Page nav */
+.page-nav {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 64px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+
+.page-nav a {
+  color: var(--ink-faint);
+  text-decoration: none;
+  padding: 4px 14px;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.page-nav a:hover {
+  color: var(--ink-soft);
+}
+
+.page-nav a.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.page-nav .nav-sep {
+  color: var(--ink-faint);
+  opacity: 0.5;
+  padding: 4px 0;
+  pointer-events: none;
+}
+
+/* View switching */
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+/* Essay view */
+.essay-header {
+  margin-bottom: 64px;
+}
+
+.essay-section {
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+
+.essay-section p {
+  font-size: 1rem;
+  line-height: 1.72;
+  margin-bottom: 18px;
+  color: var(--ink-soft);
+}
+
+.essay-section h3 {
+  margin-bottom: 22px;
+  color: var(--accent);
+}
+
+.essay-section p em {
+  color: var(--ink);
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 350;
+  font-size: 1.06rem;
+}
+
+.lead-essay {
+  font-size: 1.18rem !important;
+  line-height: 1.6 !important;
+  color: var(--ink) !important;
+  font-family: 'Fraunces', serif !important;
+  font-weight: 300 !important;
+  letter-spacing: -0.005em;
+}
+
+.drop-cap::first-letter {
+  font-family: 'Fraunces', serif;
+  font-size: 3.6em;
+  font-weight: 350;
+  float: left;
+  line-height: 0.82;
+  margin-right: 10px;
+  margin-top: 6px;
+  color: var(--accent);
+  font-variation-settings: 'opsz' 144;
+}
+
+.ornament {
+  text-align: center;
+  margin: 64px 0;
+  color: var(--ink-faint);
+  font-family: 'Fraunces', serif;
+  font-size: 1.4rem;
+  opacity: 0.45;
+  letter-spacing: 0.5em;
+}
+
+.essay-closing {
+  margin-top: 80px;
+  padding-top: 48px;
+  border-top: 1px solid var(--rule);
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--ink-soft);
+  font-size: 1.06rem;
+  line-height: 1.62;
+}
+
+@media (max-width: 480px) {
+  .page-nav { gap: 4px; font-size: 0.68rem; letter-spacing: 0.18em; }
+  .page-nav a { padding: 4px 10px; }
+  .lead-essay { font-size: 1.08rem !important; }
+  .drop-cap::first-letter { font-size: 3em; margin-top: 4px; }
+}
+
 /* Animations */
 @keyframes rise {
   from { opacity: 0; transform: translateY(10px); }
@@ -521,6 +646,24 @@ section:nth-of-type(5) { animation-delay: 0.58s; }
 section:nth-of-type(6) { animation-delay: 0.68s; }
 .closing { animation-delay: 0.8s; }
 
+/* Essay view animations */
+.view[data-view="practice"].active .essay-header,
+.view[data-view="practice"].active .essay-section,
+.view[data-view="practice"].active .ornament,
+.view[data-view="practice"].active .essay-closing {
+  opacity: 0;
+  animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.view[data-view="practice"].active .essay-header { animation-delay: 0.05s; }
+.view[data-view="practice"].active .essay-section:nth-of-type(1) { animation-delay: 0.18s; }
+.view[data-view="practice"].active .essay-section:nth-of-type(2) { animation-delay: 0.28s; }
+.view[data-view="practice"].active .ornament:nth-of-type(1) { animation-delay: 0.34s; }
+.view[data-view="practice"].active .essay-section:nth-of-type(3) { animation-delay: 0.4s; }
+.view[data-view="practice"].active .ornament:nth-of-type(2) { animation-delay: 0.46s; }
+.view[data-view="practice"].active .essay-section:nth-of-type(4) { animation-delay: 0.52s; }
+.view[data-view="practice"].active .essay-closing { animation-delay: 0.64s; }
+
 /* Decorative subtle ornament */
 .ornament {
   display: flex;
@@ -538,6 +681,14 @@ section:nth-of-type(6) { animation-delay: 0.68s; }
 <svg id="theme-icon" viewBox="0 0 24 24"></svg>
 </button>
 <div class="page">
+
+<nav class="page-nav">
+<a href="#protocol" data-view="protocol" class="active">Protocol</a>
+<span class="nav-sep">·</span>
+<a href="#practice" data-view="practice">Practice</a>
+</nav>
+
+<main class="view active" data-view="protocol">
 
 <header>
 <h1>A quiet <em>protocol</em></h1>
@@ -688,9 +839,114 @@ hour of the fast
 None of this is set in stone. The week is a shape, not a schedule. If a day asks for less, give it less. If a session feels needed, take it. The protocol is a way of holding things loosely — not another thing to hold on to.
 </div>
 
+</main>
+
+<main class="view" data-view="practice">
+
+<header class="essay-header">
+<h1>Practice</h1>
+<p class="subtitle">What the fast is actually training.</p>
+</header>
+
+<section class="essay-section">
+<p class="lead-essay drop-cap">Resistance training stresses muscle to produce adaptation. Endurance training stresses cardiovascular and metabolic systems to produce adaptation. Cold exposure trains thermoregulation. Meditation trains attention. Periodic fasting, approached deliberately, is structurally the same kind of activity — a dosed, repeatable, recoverable stress applied to specific systems, with predictable adaptations over time. It is neither an absence nor a moral act. It is a training session for systems most people otherwise don't train.</p>
+</section>
+
+<section class="essay-section">
+<h3>The opioid layer</h3>
+<p>The body has its own opioid system — endogenous, internal, produced in response to certain kinds of stress, exertion, and challenge. Endorphins, enkephalins, dynorphins, binding to mu, delta, and kappa receptors throughout the central and peripheral nervous system. It is the same architecture responsible for runner's high, for the strange clarity that comes mid-injury before the pain arrives, for the dulling of everyday discomfort below conscious threshold.</p>
+
+<p>Fasting engages this system through several converging mechanisms. β-endorphin elevates during prolonged fasts, peaking around hour eighteen to twenty-four in most people — the source of the unexpected mid-fast clarity many fasters describe, and not merely psychological. Ghrelin, the hunger hormone, rises during fasting and directly potentiates opioid analgesic signalling — meaning the same endogenous opioid release produces more pain modulation in a fasted state than in a fed one. Over time, mu-opioid receptors appear to become more sensitive, the body more responsive to its own internal opioids at the same release levels.</p>
+
+<p>This is hormetic. Repeated mild stressors that the body successfully manages tend to strengthen the system that responded. Done in dose — once or twice weekly, recoverable, not depleting — fasting becomes regular training for the body's own analgesic architecture. The way running trains the heart.</p>
+
+<p>The practical consequence is not dramatic but is meaningful. Across months, the pain processing baseline shifts. Soreness, discomfort, cold, minor injuries, the friction of difficult days — they no longer dominate consciousness the way they did. The body's analgesic floor lifts. It is the kind of effect where six months in, you notice that things that used to feel like a six out of ten now feel like a four, and you cannot say exactly when it shifted.</p>
+</section>
+
+<div class="ornament">❦</div>
+
+<section class="essay-section">
+<h3>The interoceptive layer</h3>
+<p>There is a second system being trained, and it lives upstream of the opioid one.</p>
+
+<p>Interoception is the brain's perception of internal bodily states — hunger, thirst, breath, heartbeat, pain, fatigue, temperature, every signal the body sends about itself. The integration happens in the insula; the emotional or aversive component is processed by the anterior cingulate cortex.</p>
+
+<p>Crucially, pain and hunger share this neural substrate in significant overlap. Both activate the insula for the sensation. Both engage the anterior cingulate for the aversive signal. Both recruit the same descending modulation circuits. Both are signals the brain must decide whether to act on or sit with.</p>
+
+<p>This is why training one trains the other. When a person learns to notice a hunger cue without immediately acting on it — to observe the sensation, recognise it as a wave that will pass, redirect attention — they are not just learning a food habit. They are rewiring the circuitry that processes all interoceptive aversive signals.</p>
+
+<p>Four changes occur in the brain with this kind of practice, observed in studies of meditators and applicable to any consistent interoceptive training:</p>
+
+<p><em>Insula sensitivity increases.</em> Sensations are noticed earlier and more precisely. Hunger becomes distinguishable from thirst from boredom. Soreness becomes distinguishable from injury, productive discomfort from warning pain. This precision itself reduces suffering, because aversive signals stop being treated as equally urgent.</p>
+
+<p><em>Anterior cingulate regulation improves.</em> The same sensation generates less of an aversive response. The signal arrives but the alarm bell is quieter. In functional imaging of experienced meditators, painful stimuli are felt more vividly but rated as less unpleasant. The first arrow lands; the second arrow does not fire.</p>
+
+<p><em>Top-down prefrontal control strengthens.</em> The skill of redirecting attention — "I notice this; I observe it; I choose where to place my focus" — becomes faster and more reliable. This is the actual mechanism beneath what is usually called willpower, when willpower works without grinding.</p>
+
+<p><em>Predictive processing updates.</em> Recent neuroscience suggests bodily experience is largely constructed by the brain's predictions, not merely by bottom-up signal. When a sensation is repeatedly experienced followed by a non-catastrophic outcome — hunger comes, you wait, it passes, you are fine — the brain updates. Future similar sensations get pre-categorised as manageable before they fully arrive.</p>
+</section>
+
+<div class="ornament">❦</div>
+
+<section class="essay-section">
+<h3>Fasting as training</h3>
+
+<p>The framing matters because it changes the relationship to the practice.</p>
+
+<p>If a fast is "going without food," it is deprivation, and every hour is a confrontation with what has been removed. If a fast is "today's training session for the metabolic, neurochemical, and attentional systems" — it is the same activity, but the experience is different. The stimulus is the same. The relationship to it is not.</p>
+
+<p>The metabolic adaptations are well-documented: fat oxidation capacity, insulin sensitivity, mitochondrial efficiency, metabolic flexibility. Real, measurable, and the part most discussions stay on.</p>
+
+<p>The neurochemical adaptations are real but quieter: opioid system robustness, dopamine sensitivity, regulated cortisol response, the whole stress-response architecture becoming more efficient over months.</p>
+
+<p>The attentional adaptations are the layer most discussions miss: the ability to hold attention through bodily signals without immediately reacting, to distinguish noise from signal, to sit with discomfort without amplifying it. This skill compounds and transfers — to pain, to difficult conversations, to mental effort, to anything that involves staying present through unwanted sensation.</p>
+</section>
+
+<div class="essay-closing">
+This is what the protocol is doing underneath, when it is working. Not just creating a caloric deficit. Not just resting the gut. Training systems that have few other training inputs in modern life, and that the body benefits from having trained. The fat loss is a side effect of the deeper adaptation, not the point.
+</div>
+
+</main>
+
 </div>
 
 <script>
+// View switching
+const navLinks = document.querySelectorAll('.page-nav a');
+const views = document.querySelectorAll('.view');
+
+function switchView(viewName) {
+  views.forEach(v => v.classList.toggle('active', v.dataset.view === viewName));
+  navLinks.forEach(l => l.classList.toggle('active', l.dataset.view === viewName));
+  // Reset animations on the now-visible view
+  const activeView = document.querySelector('.view.active');
+  if (activeView) {
+    activeView.querySelectorAll('header, section, .closing, .essay-closing').forEach(el => {
+      el.style.animation = 'none';
+      el.offsetHeight; // trigger reflow
+      el.style.animation = '';
+    });
+  }
+}
+
+function viewFromHash() {
+  const hash = window.location.hash.slice(1);
+  return ['protocol', 'practice'].includes(hash) ? hash : 'protocol';
+}
+
+navLinks.forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const view = link.dataset.view;
+    history.pushState(null, '', `#${view}`);
+    switchView(view);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+window.addEventListener('popstate', () => switchView(viewFromHash()));
+switchView(viewFromHash());
+
 // Theme toggle
 const themeToggle = document.getElementById('theme-toggle');
 const themeIcon = document.getElementById('theme-icon');
